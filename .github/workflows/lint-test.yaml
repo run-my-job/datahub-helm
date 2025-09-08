@@ -1,22 +1,9 @@
 name: Lint and Test Charts
 
-on:
-  push:
-    branches:
-      - master
-    paths-ignore:
-      - '**.md'
-      - 'LICENSE'
-      - 'NOTICE'
-  pull_request:
-    paths-ignore:
-      - '**.md'
-      - 'LICENSE'
-      - 'NOTICE'
-
+on: push
 jobs:
   lint-test:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -44,4 +31,4 @@ jobs:
           fi
 
       - name: Run chart-testing (lint)
-        run: ct lint 
+        run: ct lint

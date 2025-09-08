@@ -1,17 +1,9 @@
 name: Release Charts
 
-on:
-  push:
-    branches:
-      - master
-    paths-ignore:
-      - '**.md'
-      - 'LICENSE'
-      - 'NOTICE'
-
+on: push
 jobs:
   release:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     permissions:
       contents: write
       pages: write
@@ -38,7 +30,7 @@ jobs:
           helm repo add mysql https://charts.bitnami.com/bitnami
           helm repo add cp-helm-charts https://confluentinc.github.io/cp-helm-charts
           helm repo add kafka https://charts.bitnami.com/bitnami
-          
+
       - name: Run chart-releaser
         uses: helm/chart-releaser-action@v1.2.1
         with:
